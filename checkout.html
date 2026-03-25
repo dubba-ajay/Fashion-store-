@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — LUXE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .checkout-layout { display: grid; grid-template-columns: 1fr 420px; gap: 5rem; padding: 3rem 0 5rem; }
+    .checkout-form-section { margin-bottom: 2.5rem; }
+    .checkout-form-section h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--sand); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--sand); background: var(--white); font-size: 0.88rem; font-family: var(--sans); outline: none; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .order-summary { background: var(--cream); padding: 2rem; position: sticky; top: calc(var(--nav-h) + 2rem); }
+    .order-summary h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--sand); }
+    .order-item { display: flex; gap: 1rem; margin-bottom: 1rem; }
+    .order-item__img { width: 70px; height: 88px; background: var(--sand); overflow: hidden; flex-shrink: 0; }
+    .order-item__name { font-family: var(--serif); font-size: 0.9rem; }
+    .order-item__meta { font-size: 0.72rem; color: var(--stone); margin: 0.25rem 0; }
+    .order-item__price { font-size: 0.88rem; }
+    .coupon-row { display: flex; gap: 0; margin: 1.5rem 0; }
+    .coupon-input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--sand); font-size: 0.82rem; font-family: var(--sans); outline: none; }
+    .coupon-input:focus { border-color: var(--accent); }
+    .coupon-btn { padding: 0.75rem 1.5rem; background: var(--black); color: var(--white); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--sans); cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .coupon-btn:hover { background: var(--accent); }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .summary-total { display: flex; justify-content: space-between; font-family: var(--serif); font-size: 1.2rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--sand); }
+    .payment-option { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--sand); margin-bottom: 0.75rem; cursor: pointer; transition: border-color 0.2s; }
+    .payment-option:hover, .payment-option.selected { border-color: var(--black); }
+    .payment-option input { accent-color: var(--black); }
+    .payment-option__label { font-size: 0.85rem; }
+    .payment-option__sub { font-size: 0.72rem; color: var(--stone); }
+    @media (max-width: 900px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .order-summary { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav scrolled">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">LUX<span>E</span></a>
+        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone);">Secure Checkout</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.75rem;color:var(--stone);">
+          <span>🔒</span> <span>SSL Encrypted</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top:var(--nav-h);border-bottom:1px solid var(--sand);">
+    <div class="container">
+      <div style="display:flex;gap:2rem;padding:1rem 0;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;">
+        <span style="color:var(--accent);font-weight:500;">1. Information</span>
+        <span style="color:var(--stone);">→</span>
+        <span style="color:var(--stone);">2. Shipping</span>
+        <span style="color:var(--stone);">→</span>
+        <span style="color:var(--stone);">3. Payment</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="checkout-layout">
+
+      <!-- FORM -->
+      <div>
+
+        <div class="checkout-form-section">
+          <h3>Contact Information</h3>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="checkout-form-section">
+          <h3>Delivery Address</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Priya">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Mehta">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address Line 1</label>
+            <input type="text" placeholder="Flat / House no., Street">
+          </div>
+          <div class="form-group">
+            <label>Address Line 2</label>
+            <input type="text" placeholder="Area, Landmark (optional)">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="Mumbai">
+            </div>
+            <div class="form-group">
+              <label>PIN Code</label>
+              <input type="text" placeholder="400001">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <select>
+              <option>Select State</option>
+              <option>Maharashtra</option>
+              <option>Delhi</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Telangana</option>
+              <option>Gujarat</option>
+              <option>Rajasthan</option>
+              <option>West Bengal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkout-form-section">
+          <h3>Payment Method</h3>
+
+          <div class="payment-option selected" onclick="selectPayment(this)">
+            <input type="radio" name="payment" checked>
+            <div>
+              <p class="payment-option__label">Razorpay — UPI / Cards / Net Banking / Wallets</p>
+              <p class="payment-option__sub">Secure payment via Razorpay. All major UPI apps, debit & credit cards accepted.</p>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPayment(this)">
+            <input type="radio" name="payment">
+            <div>
+              <p class="payment-option__label">Cash on Delivery</p>
+              <p class="payment-option__sub">Pay when your order arrives. Available on orders below ₹10,000.</p>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPayment(this)">
+            <input type="radio" name="payment">
+            <div>
+              <p class="payment-option__label">EMI</p>
+              <p class="payment-option__sub">0% EMI available on select credit cards for 3, 6, or 12 months.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" style="width:100%;justify-content:center;padding:1.2rem;font-size:0.78rem;" onclick="placeOrder()">
+          Place Order — ₹9,198
+        </button>
+        <p style="font-size:0.72rem;color:var(--stone);text-align:center;margin-top:1rem;">
+          By placing your order you agree to our <a href="#" style="color:var(--charcoal);text-decoration:underline;">Terms</a> and <a href="#" style="color:var(--charcoal);text-decoration:underline;">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+
+        <div id="checkout-items">
+          <div class="order-item">
+            <div class="order-item__img">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=80" alt="Silk Slip Dress" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="flex:1;">
+              <p class="order-item__name">Pure Silk Bias Cut Slip Dress</p>
+              <p class="order-item__meta">Size: M · Ivory · Qty: 1</p>
+              <p class="order-item__price">₹8,999</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="coupon-row">
+          <input type="text" class="coupon-input" placeholder="Coupon code" id="coupon-input">
+          <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <div id="coupon-msg" style="font-size:0.78rem;color:var(--accent);margin:-0.75rem 0 1rem;display:none;"></div>
+
+        <div class="summary-line"><span>Subtotal</span><span>₹8,999</span></div>
+        <div class="summary-line"><span>Shipping</span><span style="color:var(--accent);">Free</span></div>
+        <div class="summary-line" id="discount-line" style="display:none;color:var(--accent-dark);"><span>Discount</span><span id="discount-val">−₹0</span></div>
+        <div class="summary-total"><span>Total</span><span id="order-total">₹8,999</span></div>
+
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--sand);">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+            <span style="font-size:1rem;">🔒</span>
+            <span style="font-size:0.75rem;color:var(--stone);">256-bit SSL encryption</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+            <span style="font-size:1rem;">↩</span>
+            <span style="font-size:0.75rem;color:var(--stone);">Free returns within 30 days</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:1rem;">✓</span>
+            <span style="font-size:0.75rem;color:var(--stone);">Authentic products guaranteed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function selectPayment(el) {
+      document.querySelectorAll('.payment-option').forEach(o => { o.classList.remove('selected'); o.querySelector('input').checked = false; });
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+    }
+
+    function applyCoupon() {
+      const val = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const msg = document.getElementById('coupon-msg');
+      const discountLine = document.getElementById('discount-line');
+      const discountVal = document.getElementById('discount-val');
+      const total = document.getElementById('order-total');
+      msg.style.display = 'block';
+      if (val === 'LUXE10') {
+        const disc = Math.round(8999 * 0.1);
+        msg.textContent = '✓ 10% discount applied!';
+        discountLine.style.display = 'flex';
+        discountVal.textContent = '−₹' + disc.toLocaleString('en-IN');
+        total.textContent = '₹' + (8999 - disc).toLocaleString('en-IN');
+      } else if (val === 'FIRST20') {
+        const disc = Math.round(8999 * 0.2);
+        msg.textContent = '✓ 20% first-order discount applied!';
+        discountLine.style.display = 'flex';
+        discountVal.textContent = '−₹' + disc.toLocaleString('en-IN');
+        total.textContent = '₹' + (8999 - disc).toLocaleString('en-IN');
+      } else {
+        msg.style.color = 'var(--accent-dark)';
+        msg.textContent = '✕ Invalid coupon code.';
+      }
+    }
+
+    function placeOrder() {
+      showToast('Order placed successfully! Redirecting...');
+      setTimeout(() => { window.location.href = '../index.html'; }, 2500);
+    }
+
+    // Load cart items dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('luxe_cart') || '[]');
+      if (cart.length > 0) {
+        const container = document.getElementById('checkout-items');
+        const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+        container.innerHTML = cart.map(item => `
+          <div class="order-item">
+            <div class="order-item__img">
+              <img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.background='var(--sand)'">
+            </div>
+            <div style="flex:1;">
+              <p class="order-item__name">${item.name}</p>
+              <p class="order-item__meta">Size: ${item.size} · ${item.color} · Qty: ${item.qty}</p>
+              <p class="order-item__price">₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+            </div>
+          </div>`).join('');
+        document.querySelector('.summary-line span:last-child').textContent = '₹' + total.toLocaleString('en-IN');
+        document.getElementById('order-total').textContent = '₹' + total.toLocaleString('en-IN');
+        document.querySelector('.btn--primary').textContent = `Place Order — ₹${total.toLocaleString('en-IN')}`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — LUXE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; padding: 5rem 0; }
+    .contact-form .form-group { margin-bottom: 1.25rem; }
+    .contact-form label { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); margin-bottom: 0.5rem; }
+    .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--sand); background: var(--white); font-size: 0.88rem; font-family: var(--sans); outline: none; transition: border-color 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--accent); }
+    .contact-form textarea { height: 130px; resize: vertical; }
+    .info-card { background: var(--cream); padding: 2rem; margin-bottom: 1.5rem; }
+    .info-card__icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .info-card__title { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+    .info-card p { font-size: 0.88rem; line-height: 1.8; color: var(--charcoal); }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 3rem; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav scrolled">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__logo">LUX<span>E</span></a>
+        <ul class="nav__links">
+          <li><a href="shop.html" class="nav__link">Shop</a></li>
+          <li><a href="about.html" class="nav__link">About</a></li>
+          <li><a href="contact.html" class="nav__link active">Contact</a></li>
+        </ul>
+        <div class="nav__icons">
+          <span class="nav__icon" data-cart-toggle style="position:relative;">&#128717;<span class="nav__cart-count" style="display:none;">0</span></span>
+          <div class="nav__hamburger"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-overlay"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer__header"><h3 class="cart-drawer__title">Your Bag</h3><span class="cart-drawer__close" onclick="toggleCart()">✕</span></div>
+    <div class="cart-drawer__body"></div><div class="cart-drawer__footer"></div>
+  </div>
+
+  <div style="padding-top:var(--nav-h);background:var(--cream);padding:calc(var(--nav-h) + 3rem) 0 3rem;text-align:center;">
+    <div class="container--narrow">
+      <p class="label" style="color:var(--accent);" data-aos>Get in Touch</p>
+      <h1 style="font-size:clamp(2rem,5vw,4rem);" data-aos data-delay="100">We'd love to<br>hear from you</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="label" style="color:var(--accent);margin-bottom:2rem;" data-aos>Send a Message</p>
+        <form class="contact-form" onsubmit="submitContact(event)" data-aos>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Mehta" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="priya@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option>Order Query</option>
+              <option>Return / Exchange</option>
+              <option>Product Information</option>
+              <option>Partnership / Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">Send Message</button>
+        </form>
+      </div>
+
+      <div data-aos data-delay="200">
+        <p class="label" style="color:var(--accent);margin-bottom:2rem;">Our Details</p>
+
+        <div class="info-card">
+          <div class="info-card__icon">✉</div>
+          <p class="info-card__title">Email</p>
+          <p>hello@luxefashion.in<br>returns@luxefashion.in</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">☏</div>
+          <p class="info-card__title">Phone</p>
+          <p>+91 98765 43210<br>Mon–Sat, 10am–7pm IST</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">◎</div>
+          <p class="info-card__title">Studio & Showroom</p>
+          <p>14 Colaba Causeway,<br>Mumbai, Maharashtra 400001</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">↺</div>
+          <p class="info-card__title">Returns</p>
+          <p>Free returns within 30 days. Initiate via your account dashboard or WhatsApp us at the number above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:2rem;">
+        <p class="footer__copy">© 2025 LUXE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function submitContact(e) {
+      e.preventDefault();
+      showToast('Message sent! We\'ll reply within 24 hours.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE — Refined Fashion</title>
+  <meta name="description" content="Discover curated luxury fashion. Timeless pieces crafted for the discerning.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Placeholder images from picsum -->
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">LUX<span>E</span></a>
+        <ul class="nav__links">
+          <li><a href="pages/shop.html" class="nav__link">New In</a></li>
+          <li><a href="pages/shop.html" class="nav__link">Women</a></li>
+          <li><a href="pages/shop.html" class="nav__link">Men</a></li>
+          <li><a href="pages/shop.html" class="nav__link">Accessories</a></li>
+          <li><a href="pages/about.html" class="nav__link">About</a></li>
+        </ul>
+        <div class="nav__icons">
+          <span class="nav__icon" title="Search">&#9906;</span>
+          <a class="nav__icon" href="pages/account.html" title="Account">&#9786;</a>
+          <span class="nav__icon" data-cart-toggle title="Cart" style="position:relative;">
+            &#128717;
+            <span class="nav__cart-count" style="display:none;">0</span>
+          </span>
+          <div class="nav__hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="nav__mobile">
+    <a href="pages/shop.html" class="nav__link">New In</a>
+    <a href="pages/shop.html" class="nav__link">Women</a>
+    <a href="pages/shop.html" class="nav__link">Men</a>
+    <a href="pages/shop.html" class="nav__link">Accessories</a>
+    <a href="pages/about.html" class="nav__link">About</a>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Bag</h3>
+      <span class="cart-drawer__close" onclick="toggleCart()">✕</span>
+    </div>
+    <div class="cart-drawer__body"></div>
+    <div class="cart-drawer__footer"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80" alt="Hero fashion">
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="label hero__eyebrow">New Collection — SS 2025</p>
+      <h1 class="hero__title">Wear Your<br><em>Story</em></h1>
+      <p class="hero__sub">Curated luxury pieces for those who live with intention. Timeless over trends.</p>
+      <div class="hero__actions">
+        <a href="pages/shop.html" class="btn btn--primary">Shop Collection</a>
+        <a href="pages/about.html" class="btn btn--ghost" style="color:var(--white);">Our Story</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>Free shipping on orders above ₹2,999</span>
+      <span class="marquee-dot">✦</span>
+      <span>New Arrivals Every Friday</span>
+      <span class="marquee-dot">✦</span>
+      <span>Easy 30-Day Returns</span>
+      <span class="marquee-dot">✦</span>
+      <span>Authentic Luxury. Always.</span>
+      <span class="marquee-dot">✦</span>
+      <span>Free shipping on orders above ₹2,999</span>
+      <span class="marquee-dot">✦</span>
+      <span>New Arrivals Every Friday</span>
+      <span class="marquee-dot">✦</span>
+      <span>Easy 30-Day Returns</span>
+      <span class="marquee-dot">✦</span>
+      <span>Authentic Luxury. Always.</span>
+      <span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="container--wide">
+      <div class="categories__grid">
+        <div class="cat-card cat-card--wide" onclick="location.href='pages/shop.html'">
+          <img class="cat-card__img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80" alt="Women's Collection">
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Explore</p>
+            <h3>Women's Edit</h3>
+            <span class="cat-card__link">Shop Now</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="location.href='pages/shop.html'">
+          <img class="cat-card__img" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men's Collection">
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Explore</p>
+            <h3>Men's Edit</h3>
+            <span class="cat-card__link">Shop Now</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="location.href='pages/shop.html'">
+          <img class="cat-card__img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Accessories">
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Explore</p>
+            <h3>Accessories</h3>
+            <span class="cat-card__link">Shop Now</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="location.href='pages/shop.html'">
+          <img class="cat-card__img" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="Footwear">
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__content">
+            <p class="label">Explore</p>
+            <h3>Footwear</h3>
+            <span class="cat-card__link">Shop Now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <div class="section-header__left">
+          <p class="label">Just Landed</p>
+          <h2>New Arrivals</h2>
+        </div>
+        <a href="pages/shop.html" class="btn btn--ghost">View All</a>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card" data-aos data-delay="0">
+          <div class="product-card__img-wrap">
+            <span class="product-card__badge product-card__badge--new">New</span>
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Silk Slip Dress">
+            <img class="product-card__img-alt" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Silk Slip Dress Alt">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p1',name:'Silk Slip Dress',brand:'Luxe Studio',price:8999,img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80',size:'M',color:'Ivory'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Luxe Studio</p>
+            <p class="product-card__name">Silk Slip Dress</p>
+            <p class="product-card__price">₹8,999</p>
+          </a>
+        </div>
+
+        <div class="product-card" data-aos data-delay="100">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500&q=80" alt="Linen Blazer">
+            <img class="product-card__img-alt" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Linen Blazer Alt">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p2',name:'Linen Blazer',brand:'Atelier M',price:12499,img:'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=500&q=80',size:'M',color:'Camel'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Atelier M</p>
+            <p class="product-card__name">Structured Linen Blazer</p>
+            <p class="product-card__price">₹12,499</p>
+          </a>
+        </div>
+
+        <div class="product-card" data-aos data-delay="200">
+          <div class="product-card__img-wrap">
+            <span class="product-card__badge">Sale</span>
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=500&q=80" alt="Cashmere Knit">
+            <img class="product-card__img-alt" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80" alt="Cashmere Knit Alt">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p3',name:'Cashmere Knit Top',brand:'Luxe Studio',price:6499,img:'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?w=500&q=80',size:'M',color:'Nude'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Luxe Studio</p>
+            <p class="product-card__name">Cashmere Blend Knit</p>
+            <p class="product-card__price"><s>₹9,999</s> <span class="sale">₹6,499</span></p>
+          </a>
+        </div>
+
+        <div class="product-card" data-aos data-delay="300">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b5f?w=500&q=80" alt="Wide Leg Trousers">
+            <img class="product-card__img-alt" src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500&q=80" alt="Trousers Alt">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p4',name:'Wide Leg Trousers',brand:'Maison V',price:7299,img:'https://images.unsplash.com/photo-1594938298603-c8148c4b4b5f?w=500&q=80',size:'M',color:'Black'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Maison V</p>
+            <p class="product-card__name">Wide Leg Tailored Trousers</p>
+            <p class="product-card__price">₹7,299</p>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED STRIP -->
+  <section class="featured-strip" style="padding:0;">
+    <div class="featured-strip__inner">
+      <div class="featured-strip__visual">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=900&q=80" alt="SS25 Campaign">
+      </div>
+      <div class="featured-strip__body" data-aos="fade-left">
+        <p class="label">Campaign 2025</p>
+        <h2>The Art of<br>Understated<br>Elegance</h2>
+        <div class="divider"></div>
+        <p>Each piece in our SS25 collection is a study in restraint. Crafted from the finest sustainable materials, designed to outlast seasons.</p>
+        <div class="featured-strip__stats">
+          <div>
+            <div class="featured-strip__stat-num">200+</div>
+            <div class="featured-strip__stat-label">Curated Pieces</div>
+          </div>
+          <div>
+            <div class="featured-strip__stat-num">12</div>
+            <div class="featured-strip__stat-label">Designers</div>
+          </div>
+          <div>
+            <div class="featured-strip__stat-num">100%</div>
+            <div class="featured-strip__stat-label">Authentic</div>
+          </div>
+        </div>
+        <a href="pages/shop.html" class="btn btn--primary">Explore Campaign</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section style="background:var(--cream);">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <div class="section-header__left">
+          <p class="label">Customer Favourites</p>
+          <h2>Bestsellers</h2>
+        </div>
+        <a href="pages/shop.html" class="btn btn--ghost">View All</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card" data-aos data-delay="0">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1467043237213-65f2da53396f?w=500&q=80" alt="Evening Gown">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p5',name:'Evening Drape Gown',brand:'Noir Studio',price:18999,img:'https://images.unsplash.com/photo-1467043237213-65f2da53396f?w=500&q=80',size:'M',color:'Black'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Noir Studio</p>
+            <p class="product-card__name">Evening Drape Gown</p>
+            <p class="product-card__price">₹18,999</p>
+          </a>
+        </div>
+        <div class="product-card" data-aos data-delay="100">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1539533018257-d526b338e6b0?w=500&q=80" alt="Trench Coat">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p6',name:'Classic Trench Coat',brand:'Atelier M',price:22999,img:'https://images.unsplash.com/photo-1539533018257-d526b338e6b0?w=500&q=80',size:'M',color:'Camel'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Atelier M</p>
+            <p class="product-card__name">Classic Double Breasted Trench</p>
+            <p class="product-card__price">₹22,999</p>
+          </a>
+        </div>
+        <div class="product-card" data-aos data-delay="200">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&q=80" alt="Wrap Dress">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p7',name:'Silk Wrap Dress',brand:'Luxe Studio',price:11299,img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&q=80',size:'M',color:'Rust'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Luxe Studio</p>
+            <p class="product-card__name">Draped Silk Wrap Dress</p>
+            <p class="product-card__price">₹11,299</p>
+          </a>
+        </div>
+        <div class="product-card" data-aos data-delay="300">
+          <div class="product-card__img-wrap">
+            <img class="product-card__img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Wool Coat">
+            <div class="product-card__actions">
+              <button class="product-card__add" onclick="addToCart({id:'p8',name:'Wool Overcoat',brand:'Maison V',price:29999,img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80',size:'M',color:'Charcoal'})">Add to Bag</button>
+              <button class="product-card__wish">♡</button>
+            </div>
+          </div>
+          <a href="pages/product.html">
+            <p class="product-card__brand">Maison V</p>
+            <p class="product-card__name">Double-Faced Wool Overcoat</p>
+            <p class="product-card__price">₹29,999</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos>
+        <div class="section-header__left">
+          <p class="label">Word of Mouth</p>
+          <h2>Loved by Many</h2>
+        </div>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonial-card" data-aos data-delay="0">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"The silk dress I ordered arrived beautifully packaged. The quality surpassed every expectation. Truly a brand that understands what luxury means."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar"></div>
+            <div>
+              <p class="testimonial-card__name">Priya Mehta</p>
+              <p class="testimonial-card__handle">Mumbai · Verified Buyer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos data-delay="100">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"I've been searching for a coat like this for years. The cut is immaculate, the wool is sumptuous. Worth every rupee and more."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar"></div>
+            <div>
+              <p class="testimonial-card__name">Arjun Kapoor</p>
+              <p class="testimonial-card__handle">Delhi · Verified Buyer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos data-delay="200">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Delivery was fast, packaging was stunning, and the linen blazer fits like it was made for me. This is my new go-to for wardrobe investments."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar"></div>
+            <div>
+              <p class="testimonial-card__name">Riya Sharma</p>
+              <p class="testimonial-card__handle">Bangalore · Verified Buyer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container--narrow">
+      <p class="label" data-aos>Stay Connected</p>
+      <h2 data-aos data-delay="100">The Edit, Delivered</h2>
+      <p data-aos data-delay="200">New arrivals, exclusive offers, and style notes from our curators — straight to your inbox.</p>
+      <form class="newsletter__form" data-aos data-delay="300">
+        <input type="email" class="newsletter__input" placeholder="your@email.com" required>
+        <button type="submit" class="newsletter__btn">Subscribe</button>
+      </form>
+      <p class="newsletter__note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo">LUX<span>E</span></a>
+          <p>Curated luxury fashion for the intentional wardrobe. Authentic pieces, timeless design.</p>
+          <div class="footer__socials">
+            <a class="footer__social" href="#">in</a>
+            <a class="footer__social" href="#">ig</a>
+            <a class="footer__social" href="#">fb</a>
+            <a class="footer__social" href="#">pi</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Shop</p>
+          <div class="footer__links">
+            <a href="pages/shop.html" class="footer__link">New Arrivals</a>
+            <a href="pages/shop.html" class="footer__link">Women</a>
+            <a href="pages/shop.html" class="footer__link">Men</a>
+            <a href="pages/shop.html" class="footer__link">Accessories</a>
+            <a href="pages/shop.html" class="footer__link">Sale</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Help</p>
+          <div class="footer__links">
+            <a href="pages/contact.html" class="footer__link">Contact Us</a>
+            <a href="#" class="footer__link">Shipping Info</a>
+            <a href="#" class="footer__link">Returns & Exchanges</a>
+            <a href="#" class="footer__link">Size Guide</a>
+            <a href="#" class="footer__link">Track Order</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__col-title">Company</p>
+          <div class="footer__links">
+            <a href="pages/about.html" class="footer__link">Our Story</a>
+            <a href="#" class="footer__link">Sustainability</a>
+            <a href="#" class="footer__link">Press</a>
+            <a href="#" class="footer__link">Careers</a>
+            <a href="pages/contact.html" class="footer__link">Stores</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 LUXE. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
